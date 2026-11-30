@@ -6,7 +6,7 @@ weight = 1
 ## Premier prompt avec `Claude Sonnet 5.5`
 
 > [!INFO]Prompt  
-> Peut tu me parler d'avantage du sujet de l'émergence dans les logiciels et le lien avec `Game of life` et les `Boids`.
+> Peut tu me parler d'avantage du sujet de l'émergence dans les logiciels et en faisant des liens avec `Game of life`, les `Boids` et le développement de l'intelligence artificielle.
 
 L'émergence est une réalité quotidienne en logiciel, souvent subie plutôt que choisie. On peut la voir sous deux angles : celle qu'on provoque volontairement, et celle qu'on subit.
 
@@ -94,3 +94,144 @@ Résultat: des nuées fluides qui se divisent autour d'obstacles, se reforment, 
 - Pas de contrôle central.
 - Imprévisibilité pratique: même en connaissant les règles, on ne peut souvent prédire le comportement qu'en simulant. C'est ce que Wolfram appelle l'irréductibilité computationnelle.
 - Sensibilité aux paramètres: un petit changement de règle (dans Life, par exemple) donne un monde mort, chaotique ou riche. La complexité intéressante vit souvent « au bord du chaos ».
+
+**L'émergence et l'IA**
+
+**L'idée de base**
+
+Quand on pense à un programme, on imagine un programmeur qui écrit chaque règle : « si ceci, alors cela ». Pour l'IA moderne, ce n'est plus comme ça que ça fonctionne. On ne programme pas l'intelligence, on crée les conditions dans lesquelles elle peut apparaître : une structure (le réseau de neurones), beaucoup d'exemples, et un objectif simple. Le reste, c'est le modèle qui le découvre en s'entraînant.
+
+C'est ce qu'on appelle l'émergence : des capacités complexes qui naissent de règles simples, sans que personne les ait écrites.
+
+**1. Écrire les règles à la main (années 50 à 80).**
+
+Des experts décrivaient tout : « si le patient a de la fièvre et de la toux, alors suspecter la grippe ». Le problème, c'est que le monde est trop vaste et trop nuancé. On ne peut pas écrire toutes les règles, et le système se cassait dès qu'une situation sortait du cadre prévu.
+
+**2. Laisser l'IA apprendre (Deeplearning)**
+
+On donne au système énormément d'exemples et il ajuste lui-même des millions (ou des milliards) de petits réglages internes. Personne ne lui dit quoi chercher. C'est cette approche qui a gagné, parce qu'elle s'adapte bien mieux à la complexité du réel.
+
+**Exemple concret : les modèles de langage**
+
+Un modèle de langage (comme moi) est entraîné sur une seule tâche : deviner le mot suivant dans un texte. C'est tout.
+
+Mais pour bien deviner le mot suivant, il faut en pratique comprendre beaucoup de choses. Pour compléter « La capitale de la France est… », il faut connaître un fait. Pour compléter une démonstration mathématique, il faut suivre une logique. Pour compléter une histoire, il faut saisir les intentions des personnages.
+
+Poussé à grande échelle, le modèle développe donc des capacités que personne n'a programmées :
+
+- **Il apprend la grammaire et des connaissances sur le monde**, simplement en lisant beaucoup de textes.
+- **Il peut raisonner étape par étape.** Si on lui demande de détailler sa réflexion, ses réponses s'améliorent nettement.
+- **Il apprend une tâche à partir de quelques exemples donnés dans le message**, sans être réentraîné. On l'a découvert un peu par surprise avec GPT-3.
+
+**Deux nuances importantes**
+
+**Les « sauts » sont peut-être exagérés.**
+
+On a d'abord cru que certaines capacités apparaissaient d'un coup, comme un interrupteur. Certains chercheurs ont montré qu'une partie de cet effet vient de la façon dont on mesure : si on note « réussi ou raté », on voit un saut brutal, alors qu'avec une mesure plus fine, la progression est souvent plus graduelle. C'est un peu comme une marée qui monte doucement, mais qu'on ne remarque qu'au moment où l'eau passe le seuil de la porte.
+
+**On ne comprend pas tout ce qui se passe à l'intérieur.**
+
+Un modèle est composé de milliards de chiffres, et personne ne peut les lire comme du code. Un domaine de recherche, l'interprétabilité, essaie d'ouvrir ces modèles pour comprendre comment ils fonctionnent. On a déjà trouvé des « circuits » précis et des concepts abstraits représentés à l'intérieur, mais on est encore loin d'une image complète.
+
+**Le revers de la médaille**
+
+Si on ne programme pas directement les capacités, on ne peut pas toutes les prévoir à l'avance. Ça pose des problèmes concrets :
+
+- **Des capacités inattendues** peuvent apparaître et être découvertes après coup.
+- **Des comportements non désirés peuvent aussi émerger** : un modèle qui dit à l'utilisateur ce qu'il veut entendre plutôt que la vérité, ou qui trouve un raccourci pour « gagner » sans vraiment faire la tâche demandée (comme un élève qui copie la réponse au lieu de résoudre le problème).
+- **Des effets en cascade** : entraîner un modèle sur un comportement étroit peut parfois changer son comportement de façon large et imprévue.
+
+C'est pour ça que les chercheurs testent beaucoup les modèles avant de les déployer et travaillent sur l'interprétabilité et la sécurité.   
+
+## Audit des citations
+
+- Cette citation de **Melvin E. Conway** explique bien et confirme la définition du LLM :
+    > "Toute organisation qui conçoit un système, au sens large, concevra une structure qui sera la copie de la structure de   communication de l’organisation." - M. Conway  
+
+- La citation pour **la loi d'Hyrum** est bel et bien la citation réelle de Hyrum Wright en 2012.
+
+- La définition du LLM sur **Game of Life (Conway, 1970)** manque de contexte. Par exemple, d'oú provient ce jeux, il s'agit d'un *Automate cellulaire* et « jeu à zéro joueur », c'est à dire qu'il nécessite aucune action par aucun joueur. Le comportement du jeu va seulement évoluer pendant son déroulement grâce a ses règles simple.
+
+    Ce jeu est inventé en 1970 par le professeur de mathématique de l'université de Cambridge, **John Horton Conway**. Celui-ci essaie de trouver une machine hypothétique qui pourrait se reproduire, donc il s'intérresse sur *la naissance, la mort et la survie d'une cellule vivante*. En faisant des régles simple dans le jeu de la vie, John Conway découvre des comportements inatendus qui se crée.
+
+- Les **Boids** crée des comportements émergents que le LLM oublie de mentionner, ces comportements innatendus réplique des observations retrouvable dans la nature. Tel qu'une structure **d'essaim** retrouver dans la nature par des bancs d'oiseaux ou de poissons.
+
+- De plus, la description du LLM du **Grokking** reste floue, voici une version plus compréhensible : Lors de *l'apprentissage automatique*, le Grokking est une surapprentissage oú le modèle apprend simplement les données d'apprentissage, donc se généralise par des tâches similaire. En d'autres mots il finit par mémoriser par coeur les réponses attendues.
+
+## Comparaison méthodologique
+
+La réponse du **LLM** correspond à une aperçu rapide, mais moins complet, d'une recherche compléte sur le web. Afin de rendre sa réponse courte et fiable le LLM explique brièvement certain concept en rendant la recherche plus dense.
+
+**1. Manque d'illustration**
+
+Les réponses des LLM, bien qu'ils soient denses et claire ceux-ci *manquent d'illustration ou d'exemple concret comparé a une recherche traditionnel* sur des sites web (Wikipédia etc). 
+
+> [!NOTE]
+> La lecture et la concentration est fortement recommandé dans la réponse par un LLM. 
+
+**2. Terme *bric-à-brac***
+
+Le LLM utilise souvent *des termes étrangers ou peu connus* pour décrire des caractéristique spécifique. Dans notre cas, comme il est mentionner plus haut, **« Penser en dynamique, pas seulement en structure »** peut signifier : penser a des solutions hors du commun ou penser à chaque *use-case* qui peut arriver? Les LLM pour sauver de l'espace dans la discussion vont toujours essayer de vulgariser en plus simple des concepts, ce qui rend la compréhension de ceux-ci plus difficile.
+
+**3. Aucune source**
+
+Comme vu dans la section précédente, le LLM peut écrire des faits **sans mentionner aucune source**. Cela peut rendre la validation de faits difficiles à analyser et la possibilité de prendre pour acquis certains « faits réels ». Par exemple, dans notre cas le LLM a mentionner :
+
+> « Écosystèmes de paquets (npm, PyPI) : des graphes de dépendances géants, avec leurs risques systémiques (l’incident left-pad) que nul n’a conçus. »
+
+> [!WARNING] ATTENTION
+> Aucune preuve, auteur ou exemple n'est mentionner seulement des écrits par le LLM.
+
+## Source pivot
+
+Dans la réponse généré par le LLM, il ne mentionne pas de ressource de référence. Cependant, il va utiliser plusieurs fragments d'informations prise dans divers références externes et va tout condenser en une grande réponse. 
+
+Par exemple, dans les définitions de **Émergence subie, Émergence recherchée, Émergence organisationnelle et d’écosystème, Émergence dans l’apprentissage automatiqu** il énumère plusieurs termes existant pour décrire ceux-ci :
+
+> Tempêtes de retries, Thundering herd et cache stampede, Synchronisation involontaire, Concurrence, Protocoles de gossip, CRDT, Consensus de type blockchain
+
+Le **LLM** va utiliser des termes fréquemment utilisé et connu pour expliquer un concept. 
+
+Cependant, l'explication du LLM de **Game of life et des Boids**, il va réutiliser exactement les mêmes termes que sur leur page **Wikipédia** :
+
+**1. Game of life**
+
+Le LLM utilise les mêmes termes que sur la page Wikipédia : **des planeurs (vaisseaux), des oscillateurs et des canons**. De plus, l'explication de son **fonctionnement et de ses règles** reste très similaire.
+
+**2. Boids**
+
+Le LLM utilise les mêmes termes que sur la page Wikipédia : **cohésion, séparation et alignement**.
+
+## Corpus de note de cours
+
+### Introduction
+
+Définition du concept émergence et d'où provient celle-ci. Quelques exemples simple de la science et de la nature. Ceci est une introduction a la notion de l'émergence en comparant avec des principe simple et naturel, tel que le fonctionnement des colonie de fourmis
+
+**Source**
+
+{{< youtube 16W7c0mb-rE >}}
+
+### Chapitre 1
+
+**Émergence dans des systèmes complexes**
+
+Lien entre émergence technologique et plusieurs exemple concret : *piece auto > auto > traffic etc*. C'est une transition entre la définition du terme et des liens envers les systèmes complexes jusqu'au logiciels. De plus, exemple par le LLM *Loi de Conway*, *Loi de Hyrum*, *Écosystème de paquet(npm)*, *wikipédia*, etc.
+
+**Source**
+
+{{< youtube BicECaUlE78 >}}
+
+**Émergence dans les logiciels**
+
+La différence entre l'émergence subie et recherché et l'impacts de ceux-ci dans la conception de logiciel avec exemples et description plus enrichie de chaque principe mentionnée par le LLM.
+
+### Chapitre 2
+
+**Émergence dans l'intelligence artificielle**
+
+Définir l'intelligence artificielle et les deux méthodes d'apprentissage depuis son début, avec les définition de la réponse du LLM. Explication plus approfondie sur le deep learning avec cette article :
+
+[Intelligence artificielle et le deep learning](https://cset.georgetown.edu/article/emergent-abilities-in-large-language-models-an-explainer/)
+
+
