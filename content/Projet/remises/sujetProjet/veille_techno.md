@@ -204,34 +204,19 @@ Le LLM utilise les mêmes termes que sur la page Wikipédia : **cohésion, sépa
 
 ## Corpus de note de cours
 
-### Introduction
-
 Définition du concept émergence et d'où provient celle-ci. Quelques exemples simple de la science et de la nature. Ceci est une introduction a la notion de l'émergence en comparant avec des principe simple et naturel, tel que le fonctionnement des colonie de fourmis
-
-**Source**
 
 {{< youtube 16W7c0mb-rE >}}
 
-### Chapitre 1
-
-**Émergence dans des systèmes complexes**
-
 Lien entre émergence technologique et plusieurs exemple concret : *piece auto > auto > traffic etc*. C'est une transition entre la définition du terme et des liens envers les systèmes complexes jusqu'au logiciels. De plus, exemple par le LLM *Loi de Conway*, *Loi de Hyrum*, *Écosystème de paquet(npm)*, *wikipédia*, etc.
 
-**Source**
+[Les Boids](https://fr.wikipedia.org/wiki/Boids)
 
 {{< youtube BicECaUlE78 >}}
 
-**Émergence dans les logiciels**
-
-La différence entre l'émergence subie et recherché et l'impacts de ceux-ci dans la conception de logiciel avec exemples et description plus enrichie de chaque principe mentionnée par le LLM.
-
-### Chapitre 2
-
-**Émergence dans l'intelligence artificielle**
+[La loi d'Hyrum](https://www.laws-of-software.com/laws/hyrum/)
 
 Définir l'intelligence artificielle et les deux méthodes d'apprentissage depuis son début, avec les définition de la réponse du LLM. Explication plus approfondie sur le deep learning avec cette article :
 
 [Intelligence artificielle et le deep learning](https://cset.georgetown.edu/article/emergent-abilities-in-large-language-models-an-explainer/)
-
 
