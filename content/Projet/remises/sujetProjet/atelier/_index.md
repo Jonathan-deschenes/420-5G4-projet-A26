@@ -3,19 +3,18 @@ title = "Atelier Game of Life"
 weight = 3
 +++
 
-
 Maintenant que nous connaissons le concept de l'émergence et comment il se produit dans les logiciels. Il sera question dans ce laboratoire de la programmation du jeu **Game of Life** vu dans les notes de cours. Cet atelier va simuler un environnement de cellules vivantes qui interagissent les unes avec les autres, de plus nous pourrons examiner les différentes structures qui émergent de ces interactions.
 
 ![Résultat laboratoire Game of Life](game_of_life.png)
 
 ## Préparation environnement virtuel
 
-La première étape de chaque projet est la configuration de l'environnement de travail virtuel. Pour ce projet nous allons programmer en **Python**, en utilisant les librairies *pygame* et *numpy*.
+La première étape de chaque projet est la configuration de l'environnement de travail virtuel. Pour ce projet nous allons programmer en **Python**, en utilisant les librairies _pygame_ et _numpy_.
 
-| Librairies | Explication |
-|------------|-------------|
-| Numpy | Permet la manipulation de tableaux afin d'optimiser les milliers de cellules futures |
-| Pygame | Rend la création d'interfaces simple et rapide |
+| Librairies | Explication                                                                          |
+| ---------- | ------------------------------------------------------------------------------------ |
+| Numpy      | Permet la manipulation de tableaux afin d'optimiser les milliers de cellules futures |
+| Pygame     | Rend la création d'interfaces simple et rapide                                       |
 
 ### Docker file
 
@@ -30,7 +29,7 @@ Nous allons utiliser un devcontainer dans VS Code, voici la configuration dans l
 }
 ```
 
-Ensuite, dans la racine du projet, crée un fichier **requirements.txt** qui contiendra : 
+Ensuite, dans la racine du projet, crée un fichier **requirements.txt** qui contiendra :
 
 ```
 pygame==2.6.1
@@ -39,9 +38,9 @@ numpy==2.3.3
 
 ![Structure de l'environnement de travail](structure_environnement.png)
 
-## Création ```main.py```
+## Création `main.py`
 
-Dans la racine du projet, crée un fichier nommé main.py. Celui-ci sera le fichier principal du projet. 
+Dans la racine du projet, crée un fichier nommé main.py. Celui-ci sera le fichier principal du projet.
 
 Nous allons tout d'abord commencer par importer les librairies nécessaires pour ce laboratoire. Donc **pygame** et **numpy** devront être importées tout en haut de ce fichier :
 
@@ -52,7 +51,7 @@ import numpy as np
 
 ## Affichage en grille 2D
 
-Pour simuler Game of Life, il est important d'afficher les cellules sur une grille 2D. Elle sera composée d'un tableau à deux dimensions en utilisant ```numpy```. Cette librairie sera très utile pour manipuler plusieurs cellules en même temps et pour que la simulation reste fluide. 
+Pour simuler Game of Life, il est important d'afficher les cellules sur une grille 2D. Elle sera composée d'un tableau à deux dimensions en utilisant `numpy`. Cette librairie sera très utile pour manipuler plusieurs cellules en même temps et pour que la simulation reste fluide.
 
 Pour commencer, il est important de créer nos **constantes** pour notre grille :
 
@@ -83,9 +82,9 @@ COULEUR_CELLULE_MORTE = (0, 0, 0)
 COULEUR_CELLULE_VIVANTE = (255, 255, 255)
 ```
 
-```COULEUR_CELLULE_MORTE``` et ```COULEUR_CELLULE_VIVANTE``` gèrent la vie d'une cellule, si nous devons l'afficher ou non.
+`COULEUR_CELLULE_MORTE` et `COULEUR_CELLULE_VIVANTE` gèrent la vie d'une cellule, si nous devons l'afficher ou non.
 
-### Initialisation écran pygame 
+### Initialisation écran pygame
 
 Maintenant, affichons une fenêtre de base avec notre grandeur et notre hauteur :
 
@@ -97,7 +96,7 @@ pygame.display.set_caption("Game of Life")
 clock = pygame.time.Clock()
 ```
 
-Par la suite testons si la fenêtre apparaît, pour cela il faut créer la méthode ```main``` du projet. Celle-ci possède une boucle infinie pour garder le contexte de la fenêtre, de plus avec ```pygame``` nous devons manuellement gérer l'action de la **fermeture de l'application** :
+Par la suite testons si la fenêtre apparaît, pour cela il faut créer la méthode `main` du projet. Celle-ci possède une boucle infinie pour garder le contexte de la fenêtre, de plus avec `pygame` nous devons manuellement gérer l'action de la **fermeture de l'application** :
 
 ```python
 def main():
@@ -126,29 +125,29 @@ Donc, voici la fenêtre qui devrait apparaître à l'exécution du programme :
 
 ### Affichage d'une grille
 
-Maintenant que nous avons une belle exécution de notre fenêtre, il manque une grille à l'intérieur. Alors pour faire cela, il suffit de traverser chaque rangée et colonne de notre écran, et avec la fonction ```pygame.draw.line()``` nous pouvons afficher une ligne fine. 
+Maintenant que nous avons une belle exécution de notre fenêtre, il manque une grille à l'intérieur. Alors pour faire cela, il suffit de traverser chaque rangée et colonne de notre écran, et avec la fonction `pygame.draw.line()` nous pouvons afficher une ligne fine.
 
 ```python
 def Afficher_grille():
-	# Parcours de chaque cellule par rangée 
+	# Parcours de chaque cellule par rangée
     for rangee in range(HAUTEUR_GRILLE + 1):
 		# Écriture d'une ligne
         pygame.draw.line(screen, COULEUR_GRILLE,
                          (0, rangee * GRANDEUR_TUILE), (GRANDEUR, rangee * GRANDEUR_TUILE))
-	# Parcours de chaque cellule par colonne 
+	# Parcours de chaque cellule par colonne
     for colonne in range(GRANDEUR_GRILLE + 1):
 		# Écriture d'une ligne
         pygame.draw.line(screen, COULEUR_GRILLE,
                          (colonne * GRANDEUR_TUILE, 0), (colonne * GRANDEUR_TUILE, HAUTEUR))
 ```
 
-Alors si nous ajoutons cette fonction dans notre ```main()``` voici ce que donne le résultat :
+Alors si nous ajoutons cette fonction dans notre `main()` voici ce que donne le résultat :
 
 ![Affichage de notre grille de jeu](grille.png)
 
 ## Mise à jour de notre affichage
 
-Maintenant que nous avons une belle grille de jeu, il manque simplement à ajouter des cellules vivantes qui interagissent entre elles. Pour faire cela nous allons créer la fonction ```mise_a_jour_affichage()```, elle prendra plusieurs paramètres comme : **screen** (l'écran pygame), **cells** (notre tableau de cellules) et **grandeur_tuile**.
+Maintenant que nous avons une belle grille de jeu, il manque simplement à ajouter des cellules vivantes qui interagissent entre elles. Pour faire cela nous allons créer la fonction `mise_a_jour_affichage()`, elle prendra plusieurs paramètres comme : **screen** (l'écran pygame), **cells** (notre tableau de cellules) et **grandeur_tuile**.
 
 ### Initialisation tableau de cellules
 
@@ -177,12 +176,12 @@ def main():
 
 ### Fonction mise_a_jour_affichage
 
-Ensuite, nous allons faire la fonction ```mise_a_jour_affichage()```. Celle-ci a plusieurs rôles importants : 
+Ensuite, nous allons faire la fonction `mise_a_jour_affichage()`. Celle-ci a plusieurs rôles importants :
 
 - **Mettre à jour** la position des cellules.
-- **Parcourir** chaque cellule avec ```numpy``` et trouver les cellules voisines.
+- **Parcourir** chaque cellule avec `numpy` et trouver les cellules voisines.
 - **Déterminer leur état** selon les conditions de ses voisins.
-- **Afficher** chaque cellule avec ```pygame```
+- **Afficher** chaque cellule avec `pygame`
 
 Voici la définition de la fonction et le tableau mis à jour avec aucune donnée :
 
@@ -201,14 +200,14 @@ for rangee, colonne in np.ndindex(cells.shape):
 		# Calcul du nombre de cellules vivantes voisines
         vivante = np.sum(
             cells[rangee-1:rangee+2, colonne-1:colonne+2]) - cells[rangee, colonne]
-		# Variable couleur si morte ou vivante	
+		# Variable couleur si morte ou vivante
         couleur = COULEUR_ARRIERE_PLAN if cells[rangee,
                                                 colonne] == 0 else COULEUR_CELLULE_VIVANTE
 ```
 
 ### Conditions des cellules
 
-Par la suite, nous devons vérifier les cellules vivantes et leurs voisins. Pour ce faire, nous allons vérifier si une cellule possède **moins de 2 ou plus de 3 voisins elle doit mourir**. Sinon, une cellule qui a **2 ou 3 voisins reste vivante**. De plus, si une cellule redevient vivante on sauvegarde dans notre tableau ```cellule_mise_a_jour``` et on sauvegarde notre nouvelle couleur selon son état.
+Par la suite, nous devons vérifier les cellules vivantes et leurs voisins. Pour ce faire, nous allons vérifier si une cellule possède **moins de 2 ou plus de 3 voisins elle doit mourir**. Sinon, une cellule qui a **2 ou 3 voisins reste vivante**. De plus, si une cellule redevient vivante on sauvegarde dans notre tableau `cellule_mise_a_jour` et on sauvegarde notre nouvelle couleur selon son état.
 
 ```python
 if cells[rangee, colonne] == 1:
@@ -246,3 +245,5 @@ return cellule_mise_a_jour
 Voici notre Game of Life personnalisé et qui démontre notre concept d'émergence :
 
 ![Conclusion Game of Life](game-of-life-video.gif)
+
+## [Repo Git](https://github.com/Jonathan-deschenes/Game-of-life.git)
